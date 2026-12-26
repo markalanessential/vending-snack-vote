@@ -55,13 +55,13 @@ const SEED_SNACKS = [
   { id: "c6-mms-milk-chocolate", slot: "C6", name: "M&M's Milk Chocolate", subtitle: "Brown single-serve pack (1.69 oz)", price_cents: 200, image_url: "/snacks/mms-milk-chocolate.png?v=3", category: "chocolate", accent_color: "#78350F", sort_order: 16 },
   { id: "c6-mms-peanut", slot: "C6", name: "M&M's Peanut", subtitle: "Yellow single-serve pack (1.74 oz)", price_cents: 200, image_url: "/snacks/mms-peanut.png?v=3", category: "chocolate", accent_color: "#EAB308", sort_order: 17 },
   { id: "new-skittles-gummies", slot: "NEW", name: "Skittles Gummies", subtitle: "Soft & fruity gummy candy pack", price_cents: 200, image_url: "/snacks/skittles-gummies.png?v=3", category: "candy", accent_color: "#EF4444", sort_order: 18 },
-  { id: "new-popcorn", slot: "NEW", name: "Popcorn", subtitle: "Light & crunchy single-serve bag (1 oz)", price_cents: 100, image_url: "/snacks/popcorn.png?v=3", category: "chips", accent_color: "#84CC16", sort_order: 19 },
+  { id: "new-popcorn", slot: "NEW", name: "Popcorn", subtitle: "Classic buttered popcorn", price_cents: 100, image_url: "/snacks/popcorn.png?v=4", category: "chips", accent_color: "#EF4444", sort_order: 19 },
   { id: "new-strawberry-pop-tarts", slot: "NEW", name: "Strawberry Pop-Tarts", subtitle: "Frosted Strawberry 2-pastry vending pack", price_cents: 200, image_url: "/snacks/strawberry-pop-tarts.png?v=3", category: "cookies", accent_color: "#3B82F6", sort_order: 20 }
 ];
 
 const SUGGESTION_MATCHERS = [
   { keys: ["pop-tart", "poptart", "pop tart"], image: "/snacks/strawberry-pop-tarts.png?v=3", category: "cookies", color: "#3B82F6" },
-  { keys: ["popcorn", "skinnypop", "smartfood"], image: "/snacks/popcorn.png?v=3", category: "chips", color: "#84CC16" },
+  { keys: ["popcorn", "skinnypop", "smartfood"], image: "/snacks/popcorn.png?v=4", category: "chips", color: "#84CC16" },
   { keys: ["skittles gumm", "gummy skittle"], image: "/snacks/skittles-gummies.png?v=3", category: "candy", color: "#EF4444" },
   { keys: ["taki", "fuego"], image: "/snacks/takis-fuego.png?v=3", category: "chips", color: "#7E22CE" },
   { keys: ["cheeto", "flamin", "hot cheeto"], image: "/snacks/cheetos-flamin-hot.png?v=3", category: "chips", color: "#DC2626" },
