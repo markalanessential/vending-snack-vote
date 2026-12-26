@@ -226,6 +226,8 @@
     let list = [...state.snacks];
     if (state.filter === "top") {
       list.sort((a, b) => (b.upvotes - b.downvotes) - (a.upvotes - a.downvotes) || b.upvotes - a.upvotes);
+    } else if (state.filter === "NEW") {
+      list = list.filter(s => s.slot === "NEW");
     } else if (["A", "B", "C"].includes(state.filter)) {
       list = list.filter(s => s.slot.startsWith(state.filter));
     }
