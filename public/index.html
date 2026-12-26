@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#121127" />
+  <title>Snack Vote — Vending Machine #13380</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- 4-DIGIT PIN GATE -->
+  <section id="pin-screen" class="pin-screen">
+    <div class="pin-bg-snacks" aria-hidden="true">
+      <img src="/snacks/sour-skittles.png" class="bg-float bf-1" alt="" />
+      <img src="/snacks/doritos-spicy-sweet-chili.png" class="bg-float bf-2" alt="" />
+      <img src="/snacks/snickers.png" class="bg-float bf-3" alt="" />
+      <img src="/snacks/mms-peanut-butter.png" class="bg-float bf-4" alt="" />
+    </div>
+
+    <div class="pin-card">
+      <div class="machine-pill">MACHINE #13380</div>
+      <h1 class="pin-title">Snack Vote!</h1>
+      <p class="pin-subtitle">Enter the 4-digit PIN posted on the vending machine to vote &amp; request snacks.</p>
+
+      <div id="pin-dots" class="pin-dots" aria-label="4-digit PIN">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div id="pin-error" class="pin-error" role="alert"></div>
+
+      <div class="keypad" role="group" aria-label="PIN Keypad">
+        <button class="key" data-key="1">1</button>
+        <button class="key" data-key="2">2</button>
+        <button class="key" data-key="3">3</button>
+        <button class="key" data-key="4">4</button>
+        <button class="key" data-key="5">5</button>
+        <button class="key" data-key="6">6</button>
+        <button class="key" data-key="7">7</button>
+        <button class="key" data-key="8">8</button>
+        <button class="key" data-key="9">9</button>
+        <button class="key key-util" data-key="clear">C</button>
+        <button class="key" data-key="0">0</button>
+        <button class="key key-util" data-key="back" aria-label="Backspace">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <div id="app-shell" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-badge">🎰</div>
+          <div>
+            <div class="brand-title">Snack Vote</div>
+            <div class="brand-sub">Machine #13380 • Live Board</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="refresh-btn" class="icon-btn" title="Refresh tallies" aria-label="Refresh">↻</button>
+          <button id="lock-btn" class="icon-btn" title="Lock / Switch PIN" aria-label="Lock">🔒</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: SNACKS & VOTE -->
+      <section id="tab-snacks" class="tab-panel active">
+        <div class="hero-banner">
+          <div>
+            <h2>Vote on What's Inside!</h2>
+            <p>Tap 👍 for your favorites or 👎 for snacks we should swap out.</p>
+          </div>
+          <div id="total-votes-pill" class="stat-pill">0 votes</div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter snacks">
+          <button class="filter-chip active" data-filter="all">All (13)</button>
+          <button class="filter-chip" data-filter="A">Row A · $1</button>
+          <button class="filter-chip" data-filter="B">Row B · $1–$2</button>
+          <button class="filter-chip" data-filter="C">Row C · $2</button>
+          <button class="filter-chip" data-filter="top">🏆 Top Rated</button>
+        </div>
+
+        <div id="snacks-grid" class="snacks-grid"></div>
+      </section>
+
+      <!-- TAB 2: SUGGESTIONS -->
+      <section id="tab-suggestions" class="tab-panel">
+        <div class="hero-banner hero-purple">
+          <div>
+            <h2>Craving Something New?</h2>
+            <p>Suggest a snack and vote on what everyone else wants next!</p>
+          </div>
+        </div>
+
+        <form id="suggestion-form" class="glass-card form-card">
+          <h3>✨ Recommend a Snack</h3>
+          <div class="form-row">
+            <label for="sug-name">Snack Name *</label>
+            <input id="sug-name" type="text" maxlength="60" placeholder="e.g., Takis Fuego, Flamin' Hot Cheetos, Oreo, Kit Kat..." required />
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="sug-note">Flavor / Why? (optional)</label>
+              <input id="sug-note" type="text" maxlength="160" placeholder="e.g., King size, spicy, gluten-free..." />
+            </div>
+            <div class="form-row">
+              <label for="sug-by">Your Name (optional)</label>
+              <input id="sug-by" type="text" maxlength="40" placeholder="e.g., Sarah" />
+            </div>
+          </div>
+          <button type="submit" class="primary-btn">🚀 Add to Snack Board</button>
+          <div id="sug-feedback" class="form-feedback"></div>
+        </form>
+
+        <div class="section-heading">
+          <h3>🗳️ Staff Recommendations</h3>
+          <span id="sug-count" class="count-badge">0 ideas</span>
+        </div>
+        <div id="suggestions-grid" class="snacks-grid"></div>
+      </section>
+
+      <!-- TAB 3: REPORT ISSUE -->
+      <section id="tab-issues" class="tab-panel">
+        <div class="hero-banner hero-amber">
+          <div>
+            <h2>Machine Trouble?</h2>
+            <p>Let us know if an item got stuck, didn't vend, or needs a refund.</p>
+          </div>
+        </div>
+
+        <form id="issue-form" class="glass-card form-card">
+          <h3>🛠️ Report an Issue</h3>
+          <div class="form-row">
+            <label>Which Slot?</label>
+            <div id="slot-picker" class="chip-group">
+              <button type="button" class="select-chip active" data-slot="A1">A1</button>
+              <button type="button" class="select-chip" data-slot="A2">A2</button>
+              <button type="button" class="select-chip" data-slot="A3">A3</button>
+              <button type="button" class="select-chip" data-slot="B1">B1</button>
+              <button type="button" class="select-chip" data-slot="B2">B2</button>
+              <button type="button" class="select-chip" data-slot="B3">B3</button>
+              <button type="button" class="select-chip" data-slot="C1">C1</button>
+              <button type="button" class="select-chip" data-slot="C2">C2</button>
+              <button type="button" class="select-chip" data-slot="C3">C3</button>
+              <button type="button" class="select-chip" data-slot="C4">C4</button>
+              <button type="button" class="select-chip" data-slot="C5">C5</button>
+              <button type="button" class="select-chip" data-slot="C6">C6</button>
+              <button type="button" class="select-chip" data-slot="General">General</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>What Went Wrong?</label>
+            <div id="type-picker" class="chip-group">
+              <button type="button" class="select-chip active" data-type="Item stuck">Item stuck</button>
+              <button type="button" class="select-chip" data-type="Charged, no vend">Charged, no vend</button>
+              <button type="button" class="select-chip" data-type="Out of stock">Out of stock</button>
+              <button type="button" class="select-chip" data-type="Payment reader">Payment reader</button>
+              <button type="button" class="select-chip" data-type="Other">Other</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="issue-details">Details *</label>
+            <textarea id="issue-details" rows="3" maxlength="500" placeholder="Tell us what happened (e.g., C5 Sour Skittles got caught on the coil)..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <label for="issue-contact">Your Name / Email or Phone (for refund)</label>
+            <input id="issue-contact" type="text" maxlength="120" placeholder="Optional — needed if you'd like a refund" />
+          </div>
+
+          <div class="btn-stack">
+            <button type="submit" class="primary-btn">📨 Submit Report</button>
+            <a id="issue-mailto" class="secondary-btn" href="mailto:markrienzo+vending@mail.grokbot.com?subject=Vending%20Machine%20%2313380%20Issue">✉️ Or Email Support Directly</a>
+          </div>
+          <div id="issue-feedback" class="form-feedback"></div>
+        </form>
+      </section>
+
+      <!-- TAB 4: CONTACT -->
+      <section id="tab-contact" class="tab-panel">
+        <div class="hero-banner hero-teal">
+          <div>
+            <h2>Need Help or a Refund?</h2>
+            <p>We keep this machine stocked, fresh, and working smoothly for you.</p>
+          </div>
+        </div>
+
+        <div class="glass-card contact-card">
+          <div class="contact-icon">📬</div>
+          <h3>Vending Support</h3>
+          <p class="contact-text">Have a question, refund request, or bulk snack idea? Tap below to email us directly—include the slot code (like <strong>C5</strong>) and we'll make it right fast.</p>
+
+          <div class="machine-meta">
+            <div class="meta-box">
+              <span class="meta-label">Machine Serial</span>
+              <span class="meta-val">#13380</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Control Number</span>
+              <span class="meta-val">S15943</span>
+            </div>
+          </div>
+
+          <a class="primary-btn" href="mailto:markrienzo+vending@mail.grokbot.com?subject=Vending%20Machine%20%2313380%20Inquiry&body=Machine%20Serial%3A%2013380%0ASlot%20Code%3A%20%0AMessage%3A%20">
+            ✉️ Email markrienzo+vending@mail.grokbot.com
+          </a>
+
+          <div class="admin-footer">
+            <button id="open-admin-btn" class="ghost-link" type="button">🔐 Owner Admin Dashboard</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ADMIN (visible only when unlocked with Admin PIN) -->
+      <section id="tab-admin" class="tab-panel">
+        <div class="hero-banner hero-admin">
+          <div>
+            <h2>Owner Dashboard</h2>
+            <p>Full vote rankings, top staff requests, and open machine issues.</p>
+          </div>
+          <button id="admin-refresh-btn" class="stat-pill" type="button">↻ Refresh</button>
+        </div>
+        <div id="admin-content" class="admin-content"></div>
+      </section>
+    </main>
+
+    <!-- STICKY BOTTOM NAV -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" data-tab="snacks">
+        <span class="nav-icon">🍿</span>
+        <span>Snacks</span>
+      </button>
+      <button class="nav-btn" data-tab="suggestions">
+        <span class="nav-icon">💡</span>
+        <span>Suggest</span>
+      </button>
+      <button class="nav-btn" data-tab="issues">
+        <span class="nav-icon">🛠️</span>
+        <span>Issue</span>
+      </button>
+      <button class="nav-btn" data-tab="contact">
+        <span class="nav-icon">📬</span>
+        <span>Contact</span>
+      </button>
+      <button id="admin-nav-btn" class="nav-btn hidden" data-tab="admin">
+        <span class="nav-icon">🔐</span>
+        <span>Admin</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

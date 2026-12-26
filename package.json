@@ -1,0 +1,18 @@
+{
+  "name": "vending-snack-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Animated vending machine snack voting, suggestions, and issue tracker for Machine #13380",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "compression": "^1.7.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
